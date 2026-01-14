@@ -1,0 +1,106 @@
+CubeSat Specification:,2U
+Zero offset of loadcell A:,195317.11666666667
+Mass on loadcell A:,2363.546381
+Mass reading of loadcell A:,709105.6333333333
+Zero offset of loadcell B:,-197334.01666666666
+Mass on loadcell B:,2363.546381
+Mass reading of loadcell B:,312246.05
+Zero offset of loadcell C:,191025.0
+Mass on loadcell C:,2363.546381
+Mass reading of loadcell C:,707411.3833333333
+Date of loadcell calibration:,07/04/2021 14:27:15
+Mean Calibration factor A:,217.42891077803196
+Mean Calibration factor B:,214.5145817583444
+Mean Calibration factor C:,219.05442194823044
+Date of plate calibration:,20/09/2022 13:07:31
+Plate force on loadcell A:,10.284224349198944
+Plate force on loadcell B:,13.654849798236198
+Plate force on loadcell C:,13.388664623755464
+Calibration folder directory:,G:\My Drive\Centre of Mass Rig Code\Final Code  David EIRSAT-1 FM\Calibration Outputs
+Loadcell calibration name:,nan
+Loadcell calibration factor name:,CalibrationFactor20.09.2022_13.07.csv
+Plate calibration factor name:,PlateCalibration20.09.2022_13.07.csv
+Plate mass A:,1047.7062710666414
+Plate mass B:,1391.0890387372256
+Plate mass C:,1363.9714003914464
+Calibration factor A1:,216.77786942096054
+Calibration factor B1:,213.40588750961652
+Calibration factor C1:,218.3251136885359
+Calibration factor A2:,217.21939425668134
+Calibration factor B2:,214.1518481833475
+Calibration factor C2:,218.72158130123296
+Calibration factor A3:,217.06800518286929
+Calibration factor B3:,214.1565616162525
+Calibration factor C3:,218.88117893828203
+Calibration factor A4:,217.1727320770189
+Calibration factor B4:,213.23377739000566
+Calibration factor C4:,218.87575561422528
+Calibration factor A5:,217.47045999321273
+Calibration factor B5:,213.36880211843493
+Calibration factor C5:,219.25533824704738
+Latest calibration folder:,G:\My Drive\Centre of Mass Rig Code\Final Code  David EIRSAT-1 FM\Calibration Outputs
+Calibration factor A6:,218.18895718020903
+Calibration factor B6:,215.67874782249265
+Calibration factor C6:,219.93604432313677
+Calibration factor A7:,218.05185090017093
+Calibration factor B7:,215.1905421550631
+Calibration factor C7:,220.02928458476964
+Calibration factor A8:,218.03444148492878
+Calibration factor B8:,214.86523343691837
+Calibration factor C8:,219.70901793770594
+Calibration factor A9:,216.92505696309132
+Calibration factor B9:,215.49464289244818
+Calibration factor C9:,218.33142524652658
+Calibration factor A10:,217.38034032117713
+Calibration factor B10:,215.599774458865
+Calibration factor C10:,218.47947960084193
+Calibrations image name:,nan
+Calibration A image name:,nan
+Calibration B image name:,nan
+Calibration C image name:,nan
+Mass 1:,834.4943935
+Mass 2:,834.4943935
+Mass 3:,834.4943935
+Mass 4:,1242.24159
+Mass 5:,1242.24159
+Mass 6:,1751.925586
+Mass 7:,1751.925586
+Mass 8:,1751.925586
+Mass 9:,2363.546381
+Mass 10:,2363.546381
+PDF directory:,G:\My Drive\Centre of Mass Rig Code\Final Code  David EIRSAT-1 FM\FullCalibration05.04.2021_13.51.pdf
+PDF name:,FullCalibration05.04.2021_13.51.pdf
+Mass reading 1A:,376217.0333333333
+Mass reading 1B:,-19248.0
+Mass reading 1C:,373216.0833333333
+Mass reading 2A:,376585.48333333334
+Mass reading 2B:,-18625.5
+Mass reading 2C:,373546.93333333335
+Mass reading 3A:,376459.15
+Mass reading 3B:,-18621.566666666666
+Mass reading 3C:,373680.11666666664
+Mass reading 4A:,465098.11666666664
+Mass reading 4B:,67553.85
+Mass reading 4C:,462921.56666666665
+Mass reading 5A:,465467.9666666667
+Mass reading 5B:,67721.58333333333
+Mass reading 5C:,463393.1
+Mass reading 6A:,577567.9333333333
+Mass reading 6B:,180519.1
+Mass reading 6C:,576336.5833333334
+Mass reading 7A:,577327.7333333333
+Mass reading 7B:,179663.8
+Mass reading 7C:,576499.9333333333
+Mass reading 8A:,577297.2333333333
+Mass reading 8B:,179093.88333333333
+Mass reading 8C:,575938.85
+Mass reading 9A:,708029.55
+Mass reading 9B:,311997.56666666665
+Mass reading 9C:,707061.45
+Mass reading 10A:,709105.6333333333
+Mass reading 10B:,312246.05
+Mass reading 10C:,707411.3833333333
+All Masses picture:,nan
+Mass A picture:,nan
+Mass B picture:,nan
+Mass C picture:,nan

@@ -1,0 +1,4 @@
+# CoM Measurement Results
+X (m)	Y (m)
+28.25983	-26.97269
+-12.00972	13.81432

@@ -1,0 +1,38 @@
+Loadcell A: a = 217.392530, b = 197464.019
+Loadcell B: a = 211.583960, b = 122400.331
+Loadcell C: a = 216.654404, b = 194358.106
+
+# Plate forces 
+Loadcell A plate force: 2042.326
+Loadcell B plate force: 857.731
+Loadcell C plate force: 840.728
+
+# Plate forces 
+Loadcell A plate force: 2043.228
+Loadcell B plate force: 860.383
+Loadcell C plate force: 839.055
+
+# Plate forces 
+Loadcell A plate force: 2041.565
+Loadcell B plate force: 859.483
+Loadcell C plate force: 841.330
+
+# Plate forces 
+Loadcell A plate force: 2041.995
+Loadcell B plate force: 859.926
+Loadcell C plate force: 840.000
+
+# Plate forces 
+Loadcell A plate force: 2043.994
+Loadcell B plate force: 855.504
+Loadcell C plate force: 844.281
+
+# Plate forces 
+Loadcell A plate force: 2044.927
+Loadcell B plate force: 853.870
+Loadcell C plate force: 844.270
+
+# Plate forces 
+Loadcell A plate force: 2043.087
+Loadcell B plate force: 857.436
+Loadcell C plate force: 841.391

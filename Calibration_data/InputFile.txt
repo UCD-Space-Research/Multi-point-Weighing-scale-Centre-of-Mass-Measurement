@@ -1,0 +1,18 @@
+Variables,Values
+CubeSat_spec,2U
+Folder_location,C:\Users\Bas Stijnen\Documents\COM rig
+Loadcell_position:,a
+Coordinate_plane:,xy
+Loadcell A calibration mass 1:,2363.546381
+Loadcell B calibration mass 1:,2363.546381
+Loadcell C calibration mass 1:,2363.546381
+Calibration number:,10
+Generate report after calibration:,10
+Arduino port number:,COM4
+Baud:,9600
+Number of samples:,120
+Generate report after plate calibration:,Yes
+Standard Gravitational acceleration:,9.80665
+Gravitational acceleration at poles:,9.863
+Gravitational acceleration at equator:,9.798
+Latitude at test location (degrees):,53.3068722

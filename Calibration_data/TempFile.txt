@@ -1,0 +1,4 @@
+File_name:,2U_COM_22.11.2024_10.03.csv
+Folder_name:,2U COM test 22.11.2024_10.03
+Normal directory:,C:\Users\Bas Stijnen\Documents\COM rig
+New directory:,C:\Users\Bas Stijnen\Documents\COM rig\2U COM test 22.11.2024_10.03

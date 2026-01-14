@@ -1,0 +1,28 @@
+Variables,Values
+Position A, 
+Loadcell_A_xcoord,312.5e-3
+Loadcell_A_ycoord,162.5e-3
+Loadcell_B_xcoord,174.187e-3
+Loadcell_B_ycoord,82.645e-3
+Loadcell_C_xcoord,174.187e-3
+Loadcell_C_ycoord,242.355e-3
+Loadcell_Length,138.313e-3
+Loadcell_Width,159.71e-3
+Position B, 
+Loadcell_A_xcoord,312.5e-3
+Loadcell_A_ycoord,162.5e-3
+Loadcell_B_xcoord,93.085e-3
+Loadcell_B_ycoord,93.085e-3
+Loadcell_C_xcoord,93.085e-3
+Loadcell_C_ycoord,231.915e-3
+Loadcell_Length,204.415e-3
+Loadcell_Width,138.83e-3
+Position C, 
+Loadcell_A_xcoord,407.5e-3
+Loadcell_A_ycoord,162.5e-3
+Loadcell_B_xcoord,15.303e-3
+Loadcell_B_ycoord,15.303e-3
+Loadcell_C_xcoord,15.303e-3
+Loadcell_C_ycoord,309.697e-3
+Loadcell_Length,392.197e-3
+Loadcell_Width,294.393e-3
