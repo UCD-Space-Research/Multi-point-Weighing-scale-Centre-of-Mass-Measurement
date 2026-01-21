@@ -16,52 +16,65 @@ class DataAcquisition:
         self.timeout = timeout
         self.ser = None
 
-    def find_arduino_port(baudrate=9600, timeout=1, probe=True):
-    """
-    Scan serial ports and try to find an Arduino/SparkFun board.
-    Returns the port name or None.
-    """
+    
+    
+    def find_arduino_port(self,baudrate=9600, timeout=1, probe=True):
+        ports = serial.tools.list_ports.comports()
 
-    ports = serial.tools.list_ports.comports()
+        print("[INFO] Available serial ports:")
+        for p in ports:
+            print(f"  - {p.device} | {p.description} | {p.manufacturer}")
 
-    for port in ports:
-        # Heuristic filters (works for Arduino, SparkFun, CH340, FTDI, etc.)
-        desc = (port.description or "").lower()
-        manu = (port.manufacturer or "").lower()
+        # Filter USB serial ports (macOS-safe)
+        usb_ports = []
+        for port in ports:
+            desc = (port.description or "").lower()
+            if (
+                "usb" in desc
+                or "serial" in desc
+                or "uart" in desc
+                or "wch" in desc
+                or "cp210" in desc
+                or "ch340" in desc
+                or "ftdi" in desc
+            ):
+                usb_ports.append(port.device)
 
-        if any(x in desc for x in ["arduino", "usb serial", "ch340", "ftdi"]) or \
-           any(x in manu for x in ["arduino", "sparkfun"]):
+        if not usb_ports:
+            return None
 
-            print(f"[INFO] Candidate port found: {port.device}")
+        # If only one USB serial device exists → trust it
+        if len(usb_ports) == 1:
+            print(f"[INFO] Using serial port {usb_ports[0]}")
+            return usb_ports[0]
 
-            if not probe:
-                return port.device
+        # Optional probing if multiple devices exist
+        if probe:
+            for device in usb_ports:
+                try:
+                    ser = serial.Serial(device, baudrate, timeout=timeout)
+                    time.sleep(3)  # IMPORTANT: allow Arduino reset
+                    ser.reset_input_buffer()
+                    ser.write(b'R\n')
+                    line = ser.readline().decode(errors="ignore").strip()
+                    ser.close()
 
-            # Optional probing: open port and see if it responds
-            try:
-                ser = serial.Serial(port.device, baudrate, timeout=timeout)
-                time.sleep(2)  # allow Arduino reset
+                    if line:
+                        print(f"[INFO] Arduino detected on {device}")
+                        return device
+                except Exception:
+                    pass
 
-                ser.reset_input_buffer()
-                ser.write(b'R\n')
-                line = ser.readline().decode("utf-8").strip()
-                ser.close()
+        return usb_ports[0]  # fallback
 
-                if line:
-                    print(f"[INFO] Arduino responded on {port.device}")
-                    return port.device
 
-            except Exception:
-                pass
-
-    return None
 
 
 
 
     def connect(self):
         if self.port is None:
-            self.port = find_arduino_port(
+            self.port = self.find_arduino_port(
                 baudrate=self.baudrate,
                 timeout=self.timeout,
                 probe=True
@@ -102,14 +115,14 @@ class DataAcquisition:
         if self.ser:
             self.ser.reset_input_buffer()
 
-    def collect_samples(daq, samples=120, callback=None):
-        daq.flush() # <-- flush buffer before starting new measurement
+    def collect_samples(self, samples=120, callback=None):
+        self.flush() # <-- flush buffer before starting new measurement
         values_A, values_B, values_C = [], [], []
 
         count = 0
         print(f"[INFO] Starting new data collection. Target samples: {samples}")
         while count < samples:
-            data_line = daq.read_data()
+            data_line = self.read_data()
             if data_line:
                 try:
                     values = data_line.rstrip(',').split(',')

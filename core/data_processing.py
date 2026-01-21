@@ -11,11 +11,7 @@ class DataProcessor:
         self.positions = positions  # e.g. [(0,0), (1,0), (1,1), (0,1)]
 
     def apply_calibration(self, raw_values):
-        """
-        Apply calibration factors to raw load cell readings.
-        raw_values: list of raw readings
-        Returns: calibrated values
-        """
+
         if self.calibration_factors is None:
             raise ValueError("Calibration factors not set.")
 
@@ -23,11 +19,7 @@ class DataProcessor:
         return calibrated_values
 
     def compute_center_of_mass(self, weights):
-        """
-        Compute center of mass based on calibrated weights and load cell positions.
-        weights: list or np.array of weights from load cells
-        Returns: (x_com, y_com, total_weight)
-        """
+
         if self.positions is None:
             raise ValueError("Load cell positions not set.")
 

@@ -87,4 +87,4 @@ def compute_center_of_mass(port, baudrate, samples, calib_file, config_key, call
     X_com_c = X_com - x_centre
     Y_com_c = Y_com - y_centre
 
-    return X_com_c, Y_com_c, total_force, X_com, Y_com, coords, smoothed_A, smoothed_B, smoothed_C, coeffs_A, coeffs_B, coeffs_C
+    return X_com_c, Y_com_c, total_force, X_com, Y_com, coords, values_A, values_B, values_C, smoothed_A, smoothed_B, smoothed_C, coeffs_A, coeffs_B, coeffs_C

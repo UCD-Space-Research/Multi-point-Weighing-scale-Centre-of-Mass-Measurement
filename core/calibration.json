@@ -1,0 +1,8 @@
+{
+  "load_cell_A_gain": 1.0023,
+  "load_cell_B_gain": 0.9987,
+  "load_cell_C_gain": 1.0011,
+  "plate_offset_x_mm": 0.02,
+  "plate_offset_y_mm": -0.01,
+  "date": "2025-01-10"
+}

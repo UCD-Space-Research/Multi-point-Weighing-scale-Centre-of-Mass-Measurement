@@ -107,7 +107,7 @@ class MainWindow(QtWidgets.QMainWindow):
         layout.addLayout(form_layout)
         # Add logo here
         logo_label = QLabel()
-        pixmap = QPixmap("ucd.jpg")  # <-- your logo file path
+        pixmap = QPixmap("ucd.jpg") 
         pixmap = pixmap.scaledToWidth(200)  # optionally scale it to a reasonable width
         logo_label.setPixmap(pixmap)
         logo_label.setAlignment(QtCore.Qt.AlignmentFlag.AlignCenter)
@@ -271,17 +271,19 @@ class MainWindow(QtWidgets.QMainWindow):
             self.output_tab_layout.addWidget(output_plot["canvas"])
 
             (X_c, Y_c, total_force, X, Y, coords,
+            values_A, values_B, values_C, 
             smoothed_A, smoothed_B, smoothed_C,
             coeffs_A, coeffs_B, coeffs_C) = com_calculations.compute_center_of_mass(
-                port="/dev/tty.usbserial-130",
+                port=None,
                 baudrate=9600,
                 samples=samples,
                 calib_file=calib_file,
                 config_key=config_key,
                 callback=self.update_live_plot
             )
-
-
+            self.raw_values_A = values_A
+            self.raw_values_B = values_B
+            self.raw_values_C = values_C
 
             self.coord_label.setText(
                 f"X: {X_c*1000:.2f} mm\nY: {Y_c*1000:.2f} mm\nWeight: {total_force:.2f} g")
@@ -309,7 +311,7 @@ class MainWindow(QtWidgets.QMainWindow):
 
             self.X_c = X_c*1000
             self.Y_c = Y_c*1000
-
+            self.total_force = total_force
         except Exception as e:
             QMessageBox.critical(self, "Error", str(e))
 
@@ -318,50 +320,48 @@ class MainWindow(QtWidgets.QMainWindow):
             QMessageBox.warning(self, "Warning", "No measurement to save.")
             return
 
-        msg_box = QMessageBox(self)
-        msg_box.setWindowTitle("Save Options")
-        msg_box.setText("Choose how to save the measurement:")
+        measurement_entry = {
+            "timestamp": datetime.now().isoformat(timespec="seconds"),
+            "com": {
+                "x_mm": float(self.X_c),
+                "y_mm": float(self.Y_c),
+            },
+            "total_force_g": float(self.total_force),
+            "raw_data": {
+                "A": list(self.raw_values_A),
+                "B": list(self.raw_values_B),
+                "C": list(self.raw_values_C),
+            }
+        }
 
-        new_file_btn = QPushButton("New File")
-        append_file_btn = QPushButton("Append Existing")
+        filename, _ = QFileDialog.getSaveFileName(
+            self,
+            "Save Measurement File",
+            "",
+            "JSON Files (*.json)"
+        )
 
-        msg_box.addButton(new_file_btn, QMessageBox.ButtonRole.AcceptRole)
-        msg_box.addButton(append_file_btn, QMessageBox.ButtonRole.AcceptRole)
-        msg_box.addButton(QMessageBox.StandardButton.Cancel)
+        if not filename:
+            return
 
-        msg_box.exec()
-
-        clicked_button = msg_box.clickedButton()
-
-        if clicked_button == new_file_btn:
-            filename, _ = QFileDialog.getSaveFileName(
-                self,
-                "Save New Measurement File",
-                "",
-                "Text Files (*.txt)"
-            )
-            if filename:
-                with open(filename, 'w') as f:
-                    f.write("# CoM Measurement Results\n")
-                    f.write("# X (mm)\tY (mm)\n")
-                    f.write(f"{self.X_c:.5f}\t{self.Y_c:.5f}\n")
-                QMessageBox.information(self, "Saved", f"Measurement saved to {filename}")
-
-        elif clicked_button == append_file_btn:
-            filename, _ = QFileDialog.getOpenFileName(
-                self,
-                "Select Existing File to Append",
-                "",
-                "Text Files (*.txt)"
-            )
-            if filename:
-                with open(filename, 'a') as f:
-                    f.write(f"{self.X_c:.5f}\t{self.Y_c:.5f}\n")
-                QMessageBox.information(self, "Saved", f"Measurement appended to {filename}")
-
+        if Path(filename).exists():
+            with open(filename, "r", encoding="utf-8") as f:
+                data = json.load(f)
         else:
-            # User hit Cancel or closed the dialog — do nothing
-            pass
+            data = {
+                "metadata": {
+                    "created": datetime.now().isoformat(timespec="seconds"),
+                },
+                "measurements": []
+            }
+
+        data["measurements"].append(measurement_entry)
+
+        with open(filename, "w", encoding="utf-8") as f:
+            json.dump(data, f, indent=2)
+
+        QMessageBox.information(self, "Saved", f"Measurement saved to {filename}")
+
 
     def average_measurements(self):
         # Prompt user to select a measurement file

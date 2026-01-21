@@ -1,0 +1,9 @@
+{
+  "mass_g": 1033.3,
+  "x_com_mm": -0.14,
+  "y_com_mm": -0.17,
+  "samples": 20,
+  "std_x_mm": 0.116,
+  "std_y_mm": 0.049,
+  "std_mass_g": 1.155
+}
